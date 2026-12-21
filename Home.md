@@ -13,6 +13,7 @@ Reference documentation for running Hugging Face Transformers and Optimum models
 
 - [Auto Classes](https://github.com/NXP/Optimum-Ara/wiki/Models-Auto-Classes)
 - [Llama](https://github.com/NXP/Optimum-Ara/wiki/Models-Llama)
+- [Gemma4](https://github.com/NXP/Optimum-Ara/wiki/Models-Gemma4)
 - [Qwen](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen)
 - [Qwen 2.5-VL](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen2-5-VL)
 - [Qwen3-VL](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen3-VL)

@@ -69,7 +69,7 @@ model = AraQwen2_5_VLForConditionalGeneration.from_pretrained("./models/qwen2.5-
 
 The **Qwen2_5_VLProcessor** extends transformers `Qwen2_5_VLProcessor`.
 
-**Qwen2_5_VLProcessor** overwrites `apply_chat_template` function to validate `fps` and `resized dimentions` against supported values.
+**Qwen2_5_VLProcessor** overwrites `apply_chat_template` function to validate `fps` and `resized dimensions` against supported values.
 
 ```python
 # Processing parameters with constants
@@ -80,7 +80,10 @@ FPS = 2
 ### Example
 
 ```python
+from typing import Any, List, cast
+
 from optimum.ara import Qwen2_5_VLProcessor
+from qwen_vl_utils import process_vision_info
 
 VIDEO_PATH = "path to video file"
 PROMPT = "Describe this video briefly"

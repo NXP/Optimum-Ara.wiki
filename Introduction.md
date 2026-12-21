@@ -13,6 +13,7 @@ Supported model families include:
 | Llama 2             | 7B                 | ara_llama            |
 | Llama 3.1           | 8B                 | ara_llama            |
 | Llama 3.2           | 3B                 | ara_llama            |
+| Gemma 4             | —                  | ara_gemma4           |
 | Qwen 2              | 7B                 | ara_qwen             |
 | Qwen 2.5            | coder-1.5B, 3B, 7B | ara_qwen             |
 | Qwen 2.5 Image      | 3B, 7B             | ara_qwen_image       |
@@ -66,7 +67,7 @@ flowchart LR
    output = model.generate(**inputs, generation_config=generation_config)
    ```
 
-6. **Iterate and integrate** — Start from the [examples](https://github.com/NXP/Optimum-Ara/blob/main/examples/Readme.md) for text, vision, and audio tasks, or use an example script as a starting point for a custom application.
+6. **Iterate and integrate** — Start from the [examples](https://github.com/NXP/Optimum-Ara/blob/main/examples/Readme.md) for text, vision, and audio tasks; use the [testapp](https://github.com/NXP/Optimum-Ara/blob/main/testapp/README.md) for validation; or build a custom application or Gradio UI via [examples_gui](https://github.com/NXP/Optimum-Ara/blob/main/examples_gui/README.md).
 
 At runtime, Optimum-Ara:
 
@@ -199,7 +200,7 @@ Optimum-Ara depends on the SDK at import time. If neither the default BSP path n
 ### Comparison
 
 | Aspect                         | Git Repository          | SDK Folder                     | BSP                             |
-| :----------------------------- | :---------------------- | :----------------------------- | :------------------------------ |
+| :----------------------------- | :---------------------- | :------------------------------ | :------------------------------ |
 | **Primary audience**           | Developers              | All runtime users              | Embedded / production deployers |
 | **Optimum-Ara Python package** | Source / build yourself | Not included                   | Often pre-installed             |
 | **Ara SDK & proxy**            | Not included            | Included                       | Included (pre-configured)       |
@@ -218,7 +219,7 @@ Optimum-Ara/
 ├── optimum/ara/              # Core Python library
 │   ├── api/                  # SDK integration (Core, dvapi loader, exceptions)
 │   ├── generation/           # AraGenerationConfig, custom logits processors
-│   ├── models/               # Model-specific implementations (Llama, Qwen, Llava, Whisper, …)
+│   ├── models/               # Model-specific implementations (Llama, Qwen, Gemma4, Llava, Whisper, …)
 │   ├── pipelines/            # Pipeline base classes
 │   └── utils/                # Configuration, file utilities, constants
 ├── docs/                     # API and class documentation
@@ -232,6 +233,7 @@ Optimum-Ara/
 ├── models/                   # Model config templates (config.json, generation_config.json)
 │   ├── llama2-7b/
 │   ├── llama3.1-8b/
+│   ├── gemma4/
 │   ├── qwen2_7b/
 │   ├── qwen2.5-vl-3B/
 │   ├── llava/

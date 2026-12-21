@@ -10,7 +10,6 @@ Optimum-Ara extends Hugging Face Transformers with support for the Ara accelerat
 
 - [AutoModelForCausalLM](#automodelforcausallm)
 - [AutoModelForImageTextToText](#automodelforimagetexttotext)
-- [AutoModelForVision2Seq](#automodelforvision2seq)
 - [AutoModelForSpeechSeq2Seq](#automodelforspeechseq2seq)
 
 ### Other classes
@@ -24,6 +23,7 @@ Optimum-Ara extends Hugging Face Transformers with support for the Ara accelerat
 
 - [AraLlamaForCausalLM](https://github.com/NXP/Optimum-Ara/wiki/Models-Llama#arallamaforcausallm)
 - [AraQwenForCausalLM](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen#araqwenforcausallm)
+- [AraGemma4ForCausalLM](https://github.com/NXP/Optimum-Ara/wiki/Models-Gemma4#aragemma4forcausallm)
 
 See [AutoModelForCausalLM](https://github.com/NXP/Optimum-Ara/wiki/Models-Auto-Classes#automodelforcausallm) for API details.
 
@@ -40,17 +40,6 @@ See [AutoModelForCausalLM](https://github.com/NXP/Optimum-Ara/wiki/Models-Auto-C
 
 See [AutoModelForImageTextToText](https://github.com/NXP/Optimum-Ara/wiki/Models-Auto-Classes#automodelforimagetexttotext) for API details.
 
-## AutoModelForVision2Seq
-
-`AutoModelForVision2Seq` is provided by Transformers. Importing `optimum.ara` registers the supported vision-to-sequence model classes.
-
-- [AraLlavaForConditionalGeneration](https://github.com/NXP/Optimum-Ara/wiki/Models-LLaVA#arallavaforconditionalgeneration)
-- [AraQwen2_5_VLForConditionalGeneration](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen2-5-VL#araqwen2_5_vlforconditionalgeneration)
-- [AraQwen3VLForConditionalGeneration](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen3-VL#araqwen3vlforconditionalgeneration)
-- [AraQwen3MultiModalForConditionalGeneration](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen3-VL#araqwen3multimodalforconditionalgeneration)
-
-See [AutoModelForVision2Seq](https://github.com/NXP/Optimum-Ara/wiki/Models-Auto-Classes#automodelforvision2seq) for API details.
-
 ## AutoModelForSpeechSeq2Seq
 
 `AutoModelForSpeechSeq2Seq` is provided by Transformers. Importing `optimum.ara` registers the supported speech-to-text model classes.
@@ -65,6 +54,7 @@ See [AutoModelForSpeechSeq2Seq](https://github.com/NXP/Optimum-Ara/wiki/Models-A
 
 - [AraLlamaConfig](https://github.com/NXP/Optimum-Ara/wiki/Models-Llama#arallamaconfig)
 - [AraQwenConfig](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen#araqwenconfig)
+- [AraGemma4Config](https://github.com/NXP/Optimum-Ara/wiki/Models-Gemma4#aragemma4config)
 - [AraLlavaConfig](https://github.com/NXP/Optimum-Ara/wiki/Models-LLaVA#arallavaconfig)
 - [AraQwen2_5VLConfig](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen2-5-VL#araqwen2_5vlconfig)
 - [AraQwen2_5ImageConfig](https://github.com/NXP/Optimum-Ara/wiki/Models-Qwen2-5-VL#araqwen2_5imageconfig)

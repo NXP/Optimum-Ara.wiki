@@ -1,7 +1,7 @@
 # AraModelForSpeechSeq2Seq APIs
 
 **AraModelForSpeechSeq2Seq** extends the conditional generation pipeline for speech-to-text workflows.
-It supports Whisper-like and other encoder–decoder speech models compiled into model.dvm format.
+It supports Whisper-like and other encoder-decoder speech models compiled into model.dvm format.
 This is a base class used by Specific Model classes.
 
 **Note:** This base class is useful to add support for custom Speech models that is not already supported in optimum-ara.
@@ -28,21 +28,21 @@ Establishes a connection with the Ara device and loads the model on it.
 
 ### Arguments:
 
-| Arguments                                                                                        | Description                                                                                                                                                |
+| Arguments                                                                                        | Description                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pretrained_model_name_or_path (Union[str, Path])`                                               | It can be a simple model ID in which case the default model is used. Alternatively, it can be a full path or repository name, such as **user_name/model**. |
-| `config (Optional[AraPretrainedConfig])`                                                         | Optional configuration object to load instead of the default one. This also determines the tokenizer class to instantiate.                                 |
-| `kwargs : following configs are support through kwargs`                                          |                                                                                                                                                            |
-| `device_map (Optional[Union[str, dict[str, Union[int, str, torch.device]], int, torch.device]])` | In case of multiple endpoint, specify which endpoint to load the model on.                                                                                 |
-| `max_memory (Optional[dict])` **(unsupported for now)**                                          | specify memory limit on individual endpoints.                                                                                                              |
-| `file_name (Optional[str])`                                                                      | Specific model file name.                                                                                                                                  |
-| `use_cache (Optional[bool])` **(unsupported for now)**                                           | Indicates whether the model should use previously computed key/value attention states to accelerate decoding, if supported.                                |
+| `config (Optional[AraPretrainedConfig])`                                                         | Optional configuration object to load instead of the default one. This also determines the tokenizer class to instantiate.                                  |
+| `kwargs : following configs are support through kwargs`                                          |                                                                                                                                                              |
+| `device_map (Optional[Union[str, dict[str, Union[int, str, torch.device]], int, torch.device]])` | In case of multiple endpoint, specify which endpoint to load the model on.                                                                                   |
+| `max_memory (Optional[dict])` **(unsupported for now)**                                          | specify memory limit on individual endpoints.                                                                                                                |
+| `file_name (Optional[str])`                                                                      | Specific model file name.                                                                                                                                    |
+| `use_cache (Optional[bool])` **(unsupported for now)**                                           | Indicates whether the model should use previously computed key/value attention states to accelerate decoding, if supported.                                 |
 
 ### Raises:
 
 - `ValueError`:
-  - Raised when the parameters combination use_cache=False, use_merged=True" is not supported. To use a merged decoder, past key values must be used.
-  - All of `model_id`, `file_name`, and `config` are missing.
+  - Raised when the parameter combination `use_cache=False`, `use_merged=True` is not supported. To use a merged decoder, past key values must be used.
+  - Raised when `model_id`, `file_name`, and `config` are all missing.
 
 - `FileNotFoundError`:
   - Raised when none of the methods could find any DVM model file.
@@ -52,7 +52,7 @@ Establishes a connection with the Ara device and loads the model on it.
 
 ### Returns:
 
-returns **AraModelForSpeechSeq2Seq** class object.
+Returns **AraModelForSpeechSeq2Seq** class object.
 
 ### Example:
 
@@ -70,7 +70,7 @@ model = AraModelForSpeechSeq2Seq.from_pretrained(
 ## from_config()
 
 Instantiates the model from a model configuration object.
-Its specially useful when config parameters need to updated from script at runtime, like mode_dvm path etc.
+It is specially useful when config parameters need to be updated from script at runtime, like `mode_dvm` path etc.
 
 ```python
 def from_config(
@@ -82,10 +82,10 @@ def from_config(
 
 ### Arguments:
 
-| Arguments                       | Description                                                                                      |
-| ------------------------------- | ------------------------------------------------------------------------------------------------ |
-| ` config (AraPretrainedConfig)` | loads class object using provided config object.                                                 |
-| `**kwargs`                      | Additional parameters used to modify the configuration after loading or to initialize the model. |
+| Arguments                       | Description                                                                                       |
+| --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ` config (AraPretrainedConfig)` | loads class object using provided config object.                                                   |
+| `**kwargs`                      | Additional parameters used to modify the configuration after loading or to initialize the model.   |
 
 ### Returns:
 
@@ -111,6 +111,7 @@ model = AraModelForSpeechSeq2Seq.from_config(config)
 Generates text sequences for given input tokens and feature condition i.e. Image or Audio.
 
 ```python
+from transformers.generation.utils import GenerateEncoderDecoderOutput
 def generate(
     self,
     inputs: Optional[torch.Tensor] = None,
@@ -119,19 +120,20 @@ def generate(
     streamer: Optional[BaseStreamer] = None,
     **kwargs,
 ) -> Union[GenerateEncoderDecoderOutput, torch.LongTensor, Any]:
+    ...
 ```
 
 ### Arguments:
 
-| Arguments                                           | Description                                                                                                                                                                                                                                   |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inputs (Optional[torch.Tensor])`                   | The input tensor used as a Condition for Condition generation or passed to the model's encoder.                                                                                                                                               |
+| Arguments                                           | Description                                                                                                                                                                                                                                     |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inputs (Optional[torch.Tensor])`                   | The input tensor used as a Condition for Condition generation or passed to the model's encoder.                                                                                                                                                |
 | `generation_config (Optional[AraGenerationConfig])` | Defines generation settings like maximum length and sampling behavior. Any matching **kwargs will override its values. If not supplied, it's loaded from generation_config.json if present, otherwise from the model's default configuration. |
-| `logits_processor (Optional[LogitsProcessorList])`  | TCustom logits processors.                                                                                                                                                                                                                    |
-| `streamer (Optional[BaseStreamer])`                 | A streamer object used to handle streaming of generated tokens. Tokens are passed using `streamer.put(token_ids)`, and the streamer handles output processing.                                                                                |
-| `**kwargs`                                          | Other parameters used to customize generation behavior or apply model-specific settings                                                                                                                                                       |
-| `prompt_ids (Optional[torch.LongTensor])`           | tokenized prompt input                                                                                                                                                                                                                        |
-| `forced_decoder_ids (Optional[List[int]])`          | list of token ids used to control model behaviour.                                                                                                                                                                                            |
+| `logits_processor (Optional[LogitsProcessorList])`  | Custom logits processors.                                                                                                                                                                                                                       |
+| `streamer (Optional[BaseStreamer])`                 | A streamer object used to handle streaming of generated tokens. Tokens are passed using `streamer.put(token_ids)`, and the streamer handles output processing.                                                                                 |
+| `**kwargs`                                          | Other parameters used to customize generation behavior or apply model-specific settings                                                                                                                                                         |
+| `prompt_ids (Optional[torch.LongTensor])`           | tokenized prompt input                                                                                                                                                                                                                           |
+| `forced_decoder_ids (Optional[List[int]])`          | list of token IDs used to control model behaviour.                                                                                                                                                                                               |
 
 ### Returns:
 
@@ -141,7 +143,7 @@ Generates token IDs for the provided tensor/prompt.
 
 ```python
 from optimum.ara import AraModelForSpeechSeq2Seq, AraGenerationConfig
-from transformers import AutoTokenizer
+from transformers import AutoConfig, AutoProcessor, TextStreamer
 
 model_path: str = "model path"
 audio_path: str = "audio file path"
@@ -149,19 +151,16 @@ prompt: str = "transcribe English: "
 
 # Load the model
 config = AutoConfig.from_pretrained(model_path)
-model = AraModelForWhisper.from_config(config)
+model = AraModelForSpeechSeq2Seq.from_config(config)
 
 # Prepare audio
 processor = AutoProcessor.from_pretrained("openai/whisper-medium")
-audio_tensor, sr = load_audio(audio_path)
-input_features = processor(
-    {"array": audio_tensor, "sampling_rate": sr}, return_tensors="pt"
-).input_features
-forced_decoder_ids = get_forced_decoder_ids(processor)
+input_features = processor(audio_path, return_tensors="pt").input_features
 prompt_ids = processor.tokenizer(prompt, return_tensors="pt").input_ids
+forced_decoder_ids = processor.get_decoder_prompt_ids(language="english", task="transcribe")
 
 # Streamer for real-time output
-streamer = TextStreamer(processor)
+streamer = TextStreamer(processor.tokenizer)
 
 # Generate transcription
 model.generate(
@@ -169,6 +168,6 @@ model.generate(
     streamer=streamer,
     prompt_ids=prompt_ids,
     forced_decoder_ids=forced_decoder_ids,
-    target_prompt_pre_mcp=0,
+    target_prompt_pre_mcp=0
 )
 ```
